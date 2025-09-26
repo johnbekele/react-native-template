@@ -1,0 +1,21 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "paths": {
+      "@/*": [
+        "./*"
+      ]
+    }
+  },
+  "include": [
+    "**/*.ts",
+    "**/*.tsx",
+    "nativewind-env.d.ts",
+    "src/app/index.jsx",
+    "src/app/home.jsx",
+    "src/app/components/ResponsiveContainer.jsx",
+    "src/app/splash.jsx",
+    "src/app/_layout.jsx"
+  ]
+}
