@@ -1,50 +1,131 @@
-# Welcome to your Expo app 👋
+# React Native Template
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+This is a **React Native (Expo) template** with a modern file structure similar to React web projects, preconfigured with:
 
-## Get started
+* React Native + Expo
+* React Navigation
+* React Query (`@tanstack/react-query`)
+* TailwindCSS / NativeWind
+* Environment variable support via `react-native-dotenv`
+* AsyncStorage for token/session handling
 
-1. Install dependencies
+---
 
-   ```bash
-   npm install
-   ```
+## 📝 Setup Instructions
 
-2. Start the app
+### 1. Create a new project from the template
 
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+If you are using this repo as a template:
 
 ```bash
-npm run reset-project
+npx degit yourusername/react-native-template my-new-app
+cd my-new-app
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+Or clone it directly:
 
-## Learn more
+```bash
+git clone https://github.com/yourusername/react-native-template.git my-new-app
+cd my-new-app
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+---
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### 2. Install dependencies
 
-## Join the community
+```bash
+npm install
+# or
+yarn install
+```
 
-Join our community of developers creating universal apps.
+---
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+### 3. Set up environment variables
+
+1. Copy `.env.example` to `.env`:
+
+```bash
+cp .env.example .env
+```
+
+2. Edit `.env` and update your values, for example:
+
+```
+API_URL=http://192.168.0.192:8000/api
+NODE_ENV=development
+```
+
+> **Tip:** Use your local machine IP (like `192.168.x.x`) for mobile devices running the app via Expo Go.
+
+---
+
+### 4. Update `app.json` for your project
+
+```json
+{
+  "expo": {
+    "name": "MyNewApp",
+    "slug": "my-new-app",
+    "version": "1.0.0",
+    "sdkVersion": "52.0.0",
+    ...
+  }
+}
+```
+
+* Change `name` and `slug` for your new project.
+* This avoids conflicts when pushing to App Store / Play Store.
+
+---
+
+### 5. Run the app
+
+For development:
+
+```bash
+npx expo start
+```
+
+* Scan the QR code with **Expo Go** on your mobile device.
+* Make sure your phone is on the **same Wi-Fi network** as your computer.
+* If testing API requests, use your computer’s IP in `.env` (not `localhost`).
+
+---
+
+### 6. Common commands
+
+| Command                | Description                              |
+| ---------------------- | ---------------------------------------- |
+| `npx expo start`       | Start Metro bundler (QR code for mobile) |
+| `npx expo run:ios`     | Run on iOS simulator                     |
+| `npx expo run:android` | Run on Android emulator                  |
+| `npm run lint`         | Run ESLint                               |
+| `npm run format`       | Format code with Prettier                |
+
+---
+
+### 7. Notes
+
+* Keep `.env` **out of Git**. Only commit `.env.example`.
+* Your template should be **generic**: avoid committing project-specific names, keys, or icons.
+* All reusable hooks, API calls, and configs are already set up to follow this structure.
+
+---
+
+### 8. File Structure Example
+
+```
+src/
+├─ assets/           # Images, fonts
+├─ components/       # Reusable UI components
+├─ config/           # EnvConfig, app config
+├─ hooks/            # Custom hooks (e.g., useUsers)
+├─ navigation/       # React Navigation stack
+├─ screens/          # Screen components
+├─ services/         # API services
+└─ utils/            # Utility functions
+```
+
+---
+
